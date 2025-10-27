@@ -1,0 +1,125 @@
+const readline = require('readline-sync');
+
+// Employee array (in-memory database)
+let employees = [];
+
+// Function to add a new employee
+function addEmployee() {
+  const id = readline.question('Enter Employee ID: ');
+  const name = readline.question('Enter Employee Name: ');
+  const department = readline.question('Enter Department: ');
+  const salary = readline.questionFloat('Enter Salary: ');
+
+  const employee = { id, name, department, salary };
+  employees.push(employee);
+  console.log('\n✅ Employee added successfully!\n');
+}
+
+// Function to view all employees
+function viewEmployees() {
+  console.log('\n📋 Employee List:');
+  if (employees.length === 0) {
+    console.log('No employees found.\n');
+    return;
+  }
+  employees.forEach((emp, index) => {
+    console.log(
+      `${index + 1}. ID: ${emp.id} | Name: ${emp.name} | Dept: ${emp.department} | Salary: ${emp.salary}`
+    );
+  });
+  console.log('');
+}
+
+// Function to update employee
+function updateEmployee() {
+  const id = readline.question('Enter Employee ID to update: ');
+  const employee = employees.find((emp) => emp.id === id);
+
+  if (!employee) {
+    console.log('❌ Employee not found.\n');
+    return;
+  }
+
+  console.log('Leave blank to keep existing value:');
+  const newName = readline.question(`New Name (${employee.name}): `) || employee.name;
+  const newDept = readline.question(`New Department (${employee.department}): `) || employee.department;
+  const newSalaryInput = readline.question(`New Salary (${employee.salary}): `);
+  const newSalary = newSalaryInput ? parseFloat(newSalaryInput) : employee.salary;
+
+  employee.name = newName;
+  employee.department = newDept;
+  employee.salary = newSalary;
+
+  console.log('\n✅ Employee updated successfully!\n');
+}
+
+// Function to delete employee
+function deleteEmployee() {
+  const id = readline.question('Enter Employee ID to delete: ');
+  const index = employees.findIndex((emp) => emp.id === id);
+
+  if (index === -1) {
+    console.log('❌ Employee not found.\n');
+    return;
+  }
+
+  employees.splice(index, 1);
+  console.log('\n🗑️ Employee deleted successfully!\n');
+}
+
+// Function to search employee
+function searchEmployee() {
+  const id = readline.question('Enter Employee ID to search: ');
+  const employee = employees.find((emp) => emp.id === id);
+
+  if (!employee) {
+    console.log('❌ Employee not found.\n');
+    return;
+  }
+
+  console.log(`\n🔎 Employee Found:
+  ID: ${employee.id}
+  Name: ${employee.name}
+  Department: ${employee.department}
+  Salary: ${employee.salary}\n`);
+}
+
+// Main menu loop
+function mainMenu() {
+  while (true) {
+    console.log('=== 🧑‍💼 Employee Management System ===');
+    console.log('1. Add Employee');
+    console.log('2. View All Employees');
+    console.log('3. Update Employee');
+    console.log('4. Delete Employee');
+    console.log('5. Search Employee');
+    console.log('6. Exit');
+    const choice = readline.question('Enter your choice: ');
+
+    switch (choice) {
+      case '1':
+        addEmployee();
+        break;
+      case '2':
+        viewEmployees();
+        break;
+      case '3':
+        updateEmployee();
+        break;
+      case '4':
+        deleteEmployee();
+        break;
+      case '5':
+        searchEmployee();
+        break;
+      case '6':
+        console.log('👋 Exiting... Goodbye!');
+        process.exit(0);
+      default:
+        console.log('❌ Invalid choice. Please try again.\n');
+    }
+  }
+}
+
+// Start app
+mainMenu();
